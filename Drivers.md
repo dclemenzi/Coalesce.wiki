@@ -9,7 +9,7 @@ This implementation executes a [[SynchronizerScanners|Scan]] on a configurable i
 ##### Parameters
 
 | Parameter | type | Default | Description |
---- | --- | --- | ---
+| --- | --- | --- | --- |
 | com.incadencecorp.scanner.driver.threads | Integer | 20 |  Max number of threads to execute operations on. |
 | com.incadencecorp.scanner.driver.delay | Integer | 0 |  Delay before driver starts processing data after starting it. |
 | com.incadencecorp.scanner.driver.interval | Integer | 0 | Periodic interval in which the driver should be ran. Used by the Interval driver. |
@@ -55,7 +55,7 @@ This implementation extends IntervalDriverImpl and adds a criteria requiring a p
 ##### Parameters
 
 | Parameter | type | Default | Description | 
---- | --- | --- | ---
+| --- | --- | --- | --- |
 | com.incadencecorp.scanner.driver.threads | Integer | 20 |  Max number of threads to execute operations on. |
 | com.incadencecorp.scanner.driver.delay | Integer | 0 |  Delay before driver starts processing data after starting it. |
 | com.incadencecorp.scanner.driver.interval | Integer | 0 | Periodic interval in which the driver should be ran. Used by the Interval driver. |
