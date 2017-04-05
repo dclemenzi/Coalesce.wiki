@@ -33,29 +33,29 @@ This mode starts a scan when an event triggers from the plug able driver interfa
 
 This driver will trigger a scan on a configurable interval. 
 
-h4. Property Driver
+#### Property Driver
 
 This driver will trigger a scan when a property value is set on the system. It clears the property just before triggering the scan in case another process needs to set it during the scan.
 
-h3. Complete Scan
+### Complete Scan
 
 This mode will compare all the Coalesce entities in the database to ensure consistency and can be triggered via the interface or by deleting the last successful scan time stamp. 
 
-# Obtain start time in memory.
-# Query authoritative database for all Coalesce entities. 
-# Query non-authoritative database for the last modified time stamps for all entities returned in the first query. 
-# Compare time stamps; if they don't match update non-authoritative database with the update entity. 
-# repeat from step 3 for each non-authoritative databases.
-# Store start time in property file indicating the time of the last successful scan. 
+1. Obtain start time in memory.
+2. Query authoritative database for all Coalesce entities. 
+3. Query non-authoritative database for the last modified time stamps for all entities returned in the first query. 
+4. Compare time stamps; if they don't match update non-authoritative database with the update entity. 
+5. repeat from step 3 for each non-authoritative databases.
+6. Store start time in property file indicating the time of the last successful scan. 
 
-h3. Clone Scan
+### Clone Scan
 
 This mode will wipe out the non-authoritative database(s) specified and repopulate them with fresh data.
 
-# Obtain start time in memory.
-# Clean the non-authoritative databases. (Some persistors may not support this and will have to be manually cleared)
-# Re-register templates (creates any tables / indexes as required). 
-# Query authoritative database for all Coalesce entities. 
-# Update non-authoritative databases. 
-# Store start time in property file indicating the time of the last successful scan. 
+1. Obtain start time in memory.
+2. Clean the non-authoritative databases. (Some persistors may not support this and will have to be manually cleared)
+3. Re-register templates (creates any tables / indexes as required). 
+4. Query authoritative database for all Coalesce entities. 
+5. Update non-authoritative databases. 
+6. Store start time in property file indicating the time of the last successful scan. 
 
