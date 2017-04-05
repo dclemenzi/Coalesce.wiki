@@ -23,7 +23,7 @@ This implementation copies entities from the source to the target(s).
 ##### Parameters
 
 | Parameter | type | Default | Description | 
-| ... | ... | ... | ... | 
+| --- | --- | --- | --- |
 | com.incadencecorp.operations.window | Integer | 100 |  Determines the number of keys that can be processed by a Operation's single task. |
 
 ##### Example
