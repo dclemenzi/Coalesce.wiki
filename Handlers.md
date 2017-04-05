@@ -2,7 +2,7 @@
 
 ## Overview
 
-Handler implementations are used to handle operation errors. If a handler is not specified and an [[Operation]] errors out the [[Driver]] will continue to try the operation on each trigger which can create a blocking impasse. 
+Handler implementations are used to handle operation errors. If a handler is not specified and an [Operation](Operations) errors out the [Driver](Drivers) will continue to try the operation on each trigger which can create a blocking impasse. 
 
 <pre-formatted>
 
