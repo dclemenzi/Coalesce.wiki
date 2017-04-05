@@ -27,8 +27,8 @@ This implementation creates a file with the name as the entity's key that caused
 
 ##### Parameters
 
-| Parameter | type | Default | Description | 
-| ... | ... | ... | ... | 
+| Parameter | type | Default | Description |
+| --- | --- | --- | --- |
 | com.incadencecorp.directory | String | null | Specifies a directory the scanner can use. This can either be absolute "file:/..." or relative from System.getProperty("user.dir"). |
 | com.incadencecorp.subdirlen | Integer | 0 | When creating filenames from UUIDs this determines the sub-directory which is based of the first X characters of the UUID.  |
 
