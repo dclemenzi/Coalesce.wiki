@@ -2,7 +2,7 @@
 
 ## Overview
 
-Scanners based on some criteria create CachedResultSets for [[SynchronizerDrivers|Drivers]] to perform operations on.
+Scanners based on some criteria create CachedResultSets for [[Drivers]] to perform operations on.
 
 <pre-formatted>
 
