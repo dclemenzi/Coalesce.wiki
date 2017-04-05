@@ -1,24 +1,23 @@
-h1. Synchronizer Drivers
+# Synchronizer Drivers
 
-{{toc}}
+## Overview
 
-h2. Overview
-
-h2. Interval Driver
+## Interval Driver
 
 This implementation executes a [[SynchronizerScanners|Scan]] on a configurable interval and performs operations in sequential order on the results of the scan.
 
-h5. Parameters
+##### Parameters
 
-| Parameter | type | Default | Description | 
+| Parameter | type | Default | Description |
+--- | --- | --- | ---
 | com.incadencecorp.scanner.driver.threads | Integer | 20 |  Max number of threads to execute operations on. |
 | com.incadencecorp.scanner.driver.delay | Integer | 0 |  Delay before driver starts processing data after starting it. |
 | com.incadencecorp.scanner.driver.interval | Integer | 0 | Periodic interval in which the driver should be ran. Used by the Interval driver. |
 | com.incadencecorp.scanner.driver.intervalunits | TimeUnit | SECONDS |  Units of the interval. |
 
-h5. Example
+##### Example
 
-<pre>
+<pre-formatted>
 
     <bean id="driver" class="com.incadencecorp.coalesce.synchronizer.service.drivers.IntervalDriverImpl" init-method="setup">
         <property name="name" value="Example Driver" />
@@ -47,24 +46,25 @@ h5. Example
         </property>
     </bean>
 
-</pre>
+</pre-formatted>
 
-h2. Property Driver
+## Property Driver
 
 This implementation extends IntervalDriverImpl and adds a criteria requiring a property to be true for it to execute.
 
-h5. Parameters
+##### Parameters
 
 | Parameter | type | Default | Description | 
+--- | --- | --- | ---
 | com.incadencecorp.scanner.driver.threads | Integer | 20 |  Max number of threads to execute operations on. |
 | com.incadencecorp.scanner.driver.delay | Integer | 0 |  Delay before driver starts processing data after starting it. |
 | com.incadencecorp.scanner.driver.interval | Integer | 0 | Periodic interval in which the driver should be ran. Used by the Interval driver. |
 | com.incadencecorp.scanner.driver.intervalunits | TimeUnit | SECONDS |  Units of the interval. |
 | com.incadencecorp.scanner.driver.execute | Boolean | false |  Indicates whether the scan should be initiated. |
 
-h5. Example
+##### Example
 
-<pre>
+<pre-formatted>
 
     <bean id="driver" class="com.incadencecorp.coalesce.synchronizer.service.drivers.PropertyDriverImpl" init-method="setup">
         <property name="name" value="Example Driver" />
@@ -100,4 +100,4 @@ h5. Example
         </property>
     </bean>
 
-</pre>
+</pre-formatted>
