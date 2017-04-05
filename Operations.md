@@ -2,7 +2,7 @@
 
 ## Overview
 
-Operations are executed on a CachedResultSet which is provided by the [[Driver]]. 
+Operations are executed on a CachedResultSet which is provided by the [Driver](Drivers). 
 
 ##### Source
 
@@ -12,7 +12,7 @@ Sets the source used to obtain entities.
 
 Sets the target(s) that the results of this operation should be stored.
 
-##### [[Handler]]
+##### [Handler](Handlers)
 
 Sets the handler in the event of an exception.
 
