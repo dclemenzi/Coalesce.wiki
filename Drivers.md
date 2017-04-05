@@ -4,7 +4,7 @@
 
 ## Interval Driver
 
-This implementation executes a [[SynchronizerScanners|Scan]] on a configurable interval and performs operations in sequential order on the results of the scan.
+This implementation executes a [[Scan]] on a configurable interval and performs operations in sequential order on the results of the scan.
 
 ##### Parameters
 
