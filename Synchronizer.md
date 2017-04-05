@@ -22,14 +22,14 @@ The Syncrhonizer service is made up of one or more driver component(s) that will
 
 This mode starts a scan when an event triggers from the plug able driver interface. When this scan starts it uses the start time of the last scan to determine which objects needs to be inspected. Any changes made during the scan  will be picked up during the next scan. This may result in duplicate processing but changes wont be lost. Drivers can also specify entity keys that will be checked regardless of when they were last modified.
 
-# Obtain start time in memory.
-# Query authoritative database for all Coalesce entities that have been modified after the last scan and any specified keys. 
-# Query non-authoritative database for the last modified time stamps for all entities returned in the first query. 
-# Compare time stamps; if they don't match update non-authoritative database with the updated entity. 
-# repeat from step 3 for each non-authoritative databases.
-# Store start time in property file indicating the time of the last successful scan. 
+1. Obtain start time in memory.
+2. Query authoritative database for all Coalesce entities that have been modified after the last scan and any specified keys. 
+3. Query non-authoritative database for the last modified time stamps for all entities returned in the first query. 
+4. Compare time stamps; if they don't match update non-authoritative database with the updated entity. 
+5. repeat from step 3 for each non-authoritative databases.
+6. Store start time in property file indicating the time of the last successful scan. 
 
-h4. Interval Driver
+#### Interval Driver
 
 This driver will trigger a scan on a configurable interval. 
 
