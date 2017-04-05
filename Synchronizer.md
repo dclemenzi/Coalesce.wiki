@@ -8,13 +8,13 @@ This service's role is establishing data consistency between two or more data st
 
 The Syncrhonizer service is made up of one or more driver component(s) that will trigger scans based on some event. Scans produce a result set that the driver will perform one or more operation(s) on in sequential order with the results of one operation feeding the others. 
 
-### [[SynchronizerDrivers|Drivers]]
+### [[Drivers]]
 
-### [[SynchronizerScanners|Scanners]]
+### [[Scanners]]
 
-### [[SynchronizerOperations|Operations]]
+### [[Operations]]
 
-### [[SynchronizerHandlers|Handlers]]
+### [[Handlers]]
 
 ## Modes
 
