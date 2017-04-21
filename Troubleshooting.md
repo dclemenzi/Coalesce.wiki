@@ -10,4 +10,14 @@ Switching between Linux and Windows can be problematic with line endings. The fo
 
 </pre-formatted>
 
+## CentOS Firewall 
+
+Disable the firewall
+
+<pre-formatted>
+
+service iptables stop
+
+</pre-formatted>
+
 
