@@ -16,8 +16,9 @@ Disable the firewall
 
 <pre-formatted>
 
-service iptables stop
+    service iptables stop
 
 </pre-formatted>
+
 
 
