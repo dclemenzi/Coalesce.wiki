@@ -4,8 +4,6 @@
 
 Scanners based on some criteria create CachedResultSets for [[Drivers]] to perform operations on.
 
-<pre-formatted>
-
     <bean id="driver" class="com.incadencecorp.coalesce.synchronizer.service.drivers.IntervalDriverImpl" init-method="setup" >
         <property name="scan">
             <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl" init-method="setup">
@@ -18,8 +16,6 @@ Scanners based on some criteria create CachedResultSets for [[Drivers]] to perfo
         ...
 
     </bean>
-
-</pre-formatted>
 
 ## After Last Modified Scanner
 
@@ -35,8 +31,6 @@ After a successful scan it records the start time of that scan and sequential sc
 
 ##### Example
 
-<pre-formatted>
-
     <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.AfterLastModifiedScanImpl" init-method="setup">
         <property name="name" value="Last Modified Scan" />
         <property name="source" ref="postGres" />
@@ -48,11 +42,9 @@ After a successful scan it records the start time of that scan and sequential sc
         </property>
     </bean>
 
-</pre-formatted>
-
 ## File Scanner
 
-This implementation checks a directory for files that have been created with their names being keys of entities. You can pair this with the FileHandlerImpl.
+This implementation checks a directory for files that have been created where the filename is the entity's key. You can pair this with the FileHandlerImpl.
 
 ##### Parameters
 
@@ -61,8 +53,6 @@ This implementation checks a directory for files that have been created with the
 | com.incadencecorp.directory | String | null | Specifies a directory the scanner can use. This can either be absolute "file:/..." or relative from System.getProperty("user.dir"). |
 
 ##### Example
-
-<pre-formatted>
 
     <bean class="com.incadencecorp.coalesce.synchronizer.service.scanners.FileScanImpl" init-method="setup">
         <property name="name" value="File Scan" />
@@ -73,4 +63,3 @@ This implementation checks a directory for files that have been created with the
         </property>
     </bean>
 
-</pre-formatted>
