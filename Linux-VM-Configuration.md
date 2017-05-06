@@ -8,3 +8,9 @@
 1. systemctl start openvpn@server.service
 
 https://www.unixmen.com/install-openvpn-centos-7/
+
+## Install Apache
+
+1. yum install httpd -y
+1. chkconfig httpd on
+1. service start httpd
