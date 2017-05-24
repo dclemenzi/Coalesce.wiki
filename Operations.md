@@ -72,4 +72,29 @@ This implementation copies entities from the source to the target(s).
 
 </pre-formatted>
 
+## Record Operation
+
+This implementation writes the keys of entities that need to be updated to a file system.
+
+##### Parameters
+
+| Parameter | type | Default | Description | 
+| --- | --- | --- | --- |
+| com.incadencecorp.directory | String | null | Specifies a directory the scanner can use. This can either be absolute "file:/..." or relative from System.getProperty("user.dir"). |
+| com.incadencecorp.subdirlen| Integer | 0 | When creating filenames from UUIDs this determines the sub-directory which is based of the first X characters of the UUID.|
+
+## Update Operation
+
+This implementation attempts to update entities that are out of date.
+
+##### Parameters
+
+| Parameter | type | Default | Description | 
+| --- | --- | --- | --- |
+| com.incadencecorp.operations.dryrun| Boolean | false | Specifies whether to persist the entity after applying updates. |
+
+## Exception Operation
+
+This implementation will always throw an Exception for testing error handling.
+
 
