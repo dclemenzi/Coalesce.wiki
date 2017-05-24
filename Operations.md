@@ -83,6 +83,28 @@ This implementation writes the keys of entities that need to be updated to a fil
 | com.incadencecorp.directory | String | null | Specifies a directory the scanner can use. This can either be absolute "file:/..." or relative from System.getProperty("user.dir"). |
 | com.incadencecorp.subdirlen| Integer | 0 | When creating filenames from UUIDs this determines the sub-directory which is based of the first X characters of the UUID.|
 
+##### Example
+
+<pre-formatted>
+
+    <bean class="com.incadencecorp.coalesce.synchronizer.service.operations.RecordOperationImpl" >
+        <property name="name" value="Record Operation" />
+        <property name="target">
+            <array> 
+                <ref component-id="..."/>
+            </array>
+        </property>
+        <property name="properties" > 
+            <map>
+                <entry key="com.incadencecorp.operations.window" value="4" />
+                <entry key="com.incadencecorp.directory" value="tmp/updating" />
+                <entry key="com.incadencecorp.subdirlen" value="2" />
+            </map> 
+        </property>
+    </bean> 
+
+</pre-formatted>
+
 ## Update Operation
 
 This implementation attempts to update entities that are out of date.
@@ -91,7 +113,40 @@ This implementation attempts to update entities that are out of date.
 
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
-| com.incadencecorp.operations.dryrun| Boolean | false | Specifies whether to persist the entity after applying updates. |
+| com.incadencecorp.operations.dryrun | Boolean | false | Specifies whether to persist the entity after applying updates. |
+
+##### Example
+
+<pre-formatted>
+
+    <bean class="com.incadencecorp.coalesce.synchronizer.service.operations.CopyOperationImpl" >
+        <property name="name" value="Update Operation" />
+        <property name="source" ref="..." />
+        <property name="target">
+            <array> 
+                <ref component-id="..."/>
+            </array>
+        </property>
+        <property name="properties" > 
+            <map>
+                <entry key="com.incadencecorp.operations.window" value="4" />
+                <entry key="com.incadencecorp.operations.dryrun" value="false" />
+            </map> 
+        </property>
+        <property name="handler">
+            <bean class="com.incadencecorp.coalesce.handlers.FileExceptionHandlerImpl">
+                <property name="properties" > 
+                    <map>
+                        <entry key="com.incadencecorp.directory" value="tmp/errors" />
+                        <entry key="com.incadencecorp.subdirlen" value="2" />
+                    </map>  
+                </property>
+            </bean>
+        </property>
+    </bean>
+
+
+</pre-formatted>
 
 ## Exception Operation
 
