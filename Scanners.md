@@ -28,6 +28,7 @@ After a successful scan it records the start time of that scan and sequential sc
 | Parameter | type | Default | Description | 
 | --- | --- | --- | --- |
 | com.incadencecorp.scanner.lastscan | DateTime | null |  Last time the scan successfully completed. |
+| com.incadencecorp.scanner.days| Integer | 0 |  Number of days since the last scan to confine the scanner to a time period. 0 = infinite. |
 
 ##### Example
 
