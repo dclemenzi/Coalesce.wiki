@@ -18,7 +18,7 @@ The Synchronizer service is made up of one or more driver component(s) that will
 
 ## Configuration Example
 
-The Synchronizer is designed to run in Apache Karaf and be wired together by the use of a blueprint. The following example will walk you through how to set up a Synchronizer to copy and entity from one directory to another. This wont be very useful real world but will illustrate how it works. A real world example would be to replace the file persisters with Postgres, Neo4j, etc. 
+The Synchronizer is designed to run in Apache Karaf and be wired together by the use of a blueprint. The following example will walk you through how to set up a Synchronizer to copy an entity from one directory to another. This wont be very useful real world but will illustrate how it works. A real world example would be to replace the file persisters with Postgres, Neo4j, etc... 
 
 Lets get started! First we need to create our blueprint and place it in the deploy folder of our Karaf container. 
 
@@ -40,7 +40,7 @@ Lets get started! First we need to create our blueprint and place it in the depl
                 http://cxf.apache.org/schemas/blueprint/core.xsd">
     </blueprint>
 
-Next we need to create the service which will reference myDriver. You can specify multiple drivers to be executed. 
+Next we need to create the service which will reference myDriver. You can specify multiple drivers to be executed is desired. 
 
     <bean id="service" class="com.incadencecorp.coalesce.synchronizer.service.SynchronizerService" init-method="start" destroy-method="stop">
         <property name="drivers">
@@ -82,7 +82,7 @@ Next we will configure a scanner which will scan the folder db1 (relative to the
         </property>
     </bean>
 
-Next lets configure an operation to take the results of myScanner to write them to db2.
+Next lets configure myOperation to take the results of myScanner and write them to db2 processing 4 entities per thread.
 
     <bean id="myOperation" class="com.incadencecorp.coalesce.synchronizer.service.operations.CopyOperationImpl">
         <property name="name" value="Operation" />
@@ -119,7 +119,7 @@ Finally lets configure the persisters for accessing db1 and db2. We will specify
         </property>
     </bean>
 
-To test this service out create an entity and place it's XML into db1. It should be copied to db2 under a sub-directory matching the first two characters of the entity's key. Congratulation on completing your first Synchronizer service!! 
+Next create the directory db1 and db2 and lets test our service! Start up Karaf and once the blueprint is loaded create an entity and place it's XML into db1. Once the driver's interval triggers the entity will be copied to db2 under a sub-directory matching the first two characters of the entity's key. Congratulation on completing your first Synchronizer service!! 
 
 You can swap out any of the components with some of the other implementations to get the behavior you need such as synchronizing Neo4j with a Postgres DB. You can also add error handling so instead of throwing an exception it will fail silently logging the issue which can be retried at a later date. 
 
