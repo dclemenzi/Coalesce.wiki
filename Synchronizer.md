@@ -86,51 +86,37 @@ Next lets configure an operation to take the results of myScanner to write them 
 
     <bean id="myOperation" class="com.incadencecorp.coalesce.synchronizer.service.operations.CopyOperationImpl">
         <property name="name" value="Operation" />
-        <property name="source" ref="sitedss" />
+        <property name="source" ref="db1" />
         <property name="target">
-                        <array>
-                            <bean class="com.incadencecorp.coalesce.framework.persistance.CoalescePersisterWrapper">
-                                <argument>
-
-                                </argument>
-                                <argument value="true" />
-                                <argument>
-                                    <array>
-                                        <bean class="com.incadencecorp.coalesce.framework.persistance.ObjectMetaData">
-                                            <argument value="*" />
-                                            <argument value="Metrics" />
-                                            <argument value="*" />
-                                            <argument value="*" />
-                                        </bean>
-                                    </array>
-                                </argument>
-                            </bean>
-                        </array>
-                    </property>
-                    <property name="properties">
-                        <map>
-                            <entry key="com.incadencecorp.operations.window" value="4" />
-                        </map>
-                    </property>
-                    <property name="handler">
-                        <bean class="com.incadencecorp.coalesce.handlers.FileExceptionHandlerImpl">
-                            <property name="properties">
-                                <map>
-                                    <entry key="com.incadencecorp.directory" value="tmp/errors" />
-                                    <entry key="com.incadencecorp.subdirlen" value="2" />
-                                </map>
-                            </property>
-                        </bean>
-                    </property>
-    </bean>
-
-Finally lets configure the persisters for accessing db1 and db2.
-
-    <bean class="com.incadencecorp.coalesce.framework.persistance.FilePersistorImpl">
+            <array>
+                <ref component-id="db2" />
+            </array>
+        </property>
         <property name="properties">
             <map>
-                <entry key="com.incadencecorp.directory" value="tmp/db" />
-                <entry key="com.incadencecorp.subdirlen" value="2" />
-                                            </map>
-                                        </property>
+                <entry key="com.incadencecorp.operations.window" value="4" />
+            </map>
+        </property>
     </bean>
+
+Finally lets configure the persisters for accessing db1 and db2. We will specify the directory and tell it to create sub-directory with the first two characters of the entity's key. 
+
+    <bean id="db1" class="com.incadencecorp.coalesce.framework.persistance.FilePersistorImpl">
+        <property name="properties">
+            <map>
+                <entry key="com.incadencecorp.directory" value="db1" />
+                <entry key="com.incadencecorp.subdirlen" value="2" />
+            </map>
+        </property>
+    </bean>
+
+    <bean id="db2" class="com.incadencecorp.coalesce.framework.persistance.FilePersistorImpl">
+        <property name="properties">
+            <map>
+                <entry key="com.incadencecorp.directory" value="db2" />
+                <entry key="com.incadencecorp.subdirlen" value="2" />
+            </map>
+        </property>
+    </bean>
+
+To test this service out create an entity and place it's XML into db1. It should be copied to db2 under a sub-directory matching the first two characters of the entity's key.
