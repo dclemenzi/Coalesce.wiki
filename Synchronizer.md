@@ -16,7 +16,7 @@ The Synchronizer service is made up of one or more driver component(s) that will
 
 ### [[Handlers]]
 
-## Configuration
+## Configuration Example
 
 The Synchronizer is designed to run in Apache Karaf and be wired together by the use of a blueprint. The following example will walk you through how to set up a Synchronizer to copy and entity from one directory to another. This wont be very useful real world but will illustrate how it works. A real world example would be to replace the file persisters with Postgres, Neo4j, etc. 
 
@@ -119,4 +119,27 @@ Finally lets configure the persisters for accessing db1 and db2. We will specify
         </property>
     </bean>
 
-To test this service out create an entity and place it's XML into db1. It should be copied to db2 under a sub-directory matching the first two characters of the entity's key.
+To test this service out create an entity and place it's XML into db1. It should be copied to db2 under a sub-directory matching the first two characters of the entity's key. Congratulation on completing your first Synchronizer service!! 
+
+You can swap out any of the components with some of the other implementations to get the behavior you need such as synchronizing Neo4j with a Postgres DB. You can also add error handling so instead of throwing an exception it will fail silently logging the issue which can be retried at a later date. 
+
+Another trick if you want to filter the objects being transferred you can use the wrapper. This example will filter out all Metric objects. 
+ 
+    <bean id="db2Filter" class="com.incadencecorp.coalesce.framework.persistance.CoalescePersisterWrapper">
+        <argument>
+            <ref component-id="db2" />
+        </argument>
+        <argument value="true" />
+        <argument>
+            <array>
+                <bean class="com.incadencecorp.coalesce.framework.persistance.ObjectMetaData">
+                    <argument value="*" />
+                    <argument value="Metrics" />
+                    <argument value="*" />
+                    <argument value="*" />
+                </bean>
+            </array>
+        </argument>
+    </bean>
+
+
