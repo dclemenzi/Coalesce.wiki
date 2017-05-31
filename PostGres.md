@@ -21,3 +21,13 @@ Use the following artifact to connect a Coalesce application to a Postgres data 
 
 http://postgis.net/install/
 
+## Removing Password Prompt
+
+The file .pgpass in a user's home directory or the file referenced by PGPASSFILE can contain passwords to be used if the connection requires a password (and no password has been specified otherwise). On Microsoft Windows the file is named %APPDATA%\postgresql\pgpass.conf (where %APPDATA% refers to the Application Data subdirectory in the user's profile).
+This file should contain lines of the following format:
+
+    hostname:port:database:username:password
+
+https://www.postgresql.org/docs/current/static/libpq-pgpass.html
+
+
