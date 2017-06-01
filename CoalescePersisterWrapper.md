@@ -12,12 +12,12 @@ This implementation is a wrapper for the ICoalescePersistor interface allowing f
 
 ## Blueprint Example
 
-CoalescePersisterWrapper Agruments: 
+##### CoalescePersisterWrapper Agruments: 
 1. The persister that this implementation wraps.
 1. Specifies whether or not the following argument should be treated as an inclusion or exclusion list.
 1. An array of objects that should either be included or excluded based on the previous argument. Wild cards can be used.
 
-ObjectMetaData Arguments:
+##### ObjectMetaData Arguments:
 1. Filters objects based off whether their key starts with the specified value.
 1. Filters objects that match the specified name.
 1. Filters objects that match the specified source.
