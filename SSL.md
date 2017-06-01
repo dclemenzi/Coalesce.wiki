@@ -9,3 +9,11 @@
 ## CRT => PEM
 
    openssl x509 -outform PEM -in mycert.crt -out mycert.pem 
+
+## JKS => PKCS12
+
+   keytool -importkeystore -srckeystore mycert.jks -destkeystore keystore.p12 -deststoretype PKCS12
+
+## PKCS12 => PEM
+
+   openssl pkcs12 -in keystore.p12  -nodes -nocerts -out mydomain.key
