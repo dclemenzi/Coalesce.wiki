@@ -30,4 +30,8 @@ This file should contain lines of the following format:
 
 https://www.postgresql.org/docs/current/static/libpq-pgpass.html
 
+## Configuring SSL 
+
+https://www.postgresql.org/docs/9.1/static/ssl-tcp.html
+
 
