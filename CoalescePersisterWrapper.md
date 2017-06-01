@@ -10,10 +10,6 @@ This implementation is a wrapper for the ICoalescePersistor interface allowing f
         <version>...</version>
     </artifact>
 
-## Package
-
-    com.incadencecorp.coalesce.framework.persistance
-
 ## Blueprint Example
 
 CoalescePersisterWrapper Agruments: 
