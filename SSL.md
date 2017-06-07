@@ -1,3 +1,25 @@
+# Generating Certificates
+
+Shell scripts using openssl are located within the Coalesce repo under the scripts/jks directory. The first step is to create a certificate authority (CA) that will be used to sign our client and server certificates. Run the following answering the prompts. 
+
+    ./create-ca.sh
+
+Then we will update the host.txt file with a list of users and hosts that need certificates generated. The format is as follows: 
+
+   <alias>:<host>:<ip>
+
+For client certificates the host should equal the alias. Once updated run the following to generate the jks:
+
+   ./create-private.sh
+
+To export the certificate and private key from the keystore run the following command: 
+
+  ./create-key.sh
+
+
+
+# Useful Commands
+
 ## Remove Passphrase 
 
     openssl rsa -in privkey.pem -out cert.pem
