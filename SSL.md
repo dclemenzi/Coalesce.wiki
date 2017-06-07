@@ -14,7 +14,7 @@ For client certificates the host should equal the alias. Once updated run the fo
 
 To export the certificate and private key from the keystore run the following command: 
 
-   ./create-key.sh
+    ./create-key.sh
 
 
 
