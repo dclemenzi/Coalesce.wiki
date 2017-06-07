@@ -6,7 +6,7 @@ Shell scripts using openssl are located within the Coalesce repo under the scrip
 
 Then we will update the host.txt file with a list of users and hosts that need certificates generated. The format is as follows: 
 
-   <alias>:<host>:<ip>
+    <alias>:<host>:<ip>
 
 For client certificates the host should equal the alias. Once updated run the following to generate the jks:
 
