@@ -10,11 +10,11 @@ Then we will update the host.txt file with a list of users and hosts that need c
 
 For client certificates the host should equal the alias. Once updated run the following to generate the jks:
 
-   ./create-private.sh
+    ./create-private.sh
 
 To export the certificate and private key from the keystore run the following command: 
 
-  ./create-key.sh
+   ./create-key.sh
 
 
 
