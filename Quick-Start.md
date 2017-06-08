@@ -1,20 +1,28 @@
-1. Install Eclipse or another IDE for Java
+## Install Eclipse or another IDE for Java
 
-    https://spring.io/tools/sts
-1. Obtain the Coalesce Binaries
+https://spring.io/tools/sts
+
+## Obtain the Coalesce Binaries
   
-    1. If you have access to the InCadence Nexus server update settings.xml within your .m2 as follows
+##### Access to InCadence Nexus
 
-                Example to be written
+Update settings.xml within your .m2 by adding the repository information:
 
-    1. If not download the tarball from: 
+    Example to be written
 
-       URL to be provided
+And enter your credetntials
 
-       And either extract to your local .m2 or import it into a local repository such as Nexus or Artifactory.
+    Example to be written
 
-1. Create new maven project
-1. Add pom reference to coalesce-core and persister-derby
+##### No Access to InCadence Nexus
+
+Obtain the Coalesce tar ball (or compile the source code) and either extract to your local .m2 or import it into a local repository such as Nexus or Artifactory. 
+
+## Create New Maven Project
+
+http://www.tech-recipes.com/rx/39279/create-a-new-maven-project-in-eclipse/
+
+## Add pom reference to coalesce-core and persister-derby
 
         <artifact>
             <groupId>com.incadencecorp.coalesce</groupId>
@@ -28,7 +36,7 @@
             <version>${coalesce.version}</</version>
         </artifact>  
 
-1. Initialize the Framework
+## Initialize the Framework
 
 When writing code you can use the CoalesceFramework to abstract away the persistance layer. To do this you initialize the framework to the DB you desire. For unit testing and debugging you can use the Derby persister which is an in memory persister not requiring a backend DB. 
 
@@ -44,7 +52,5 @@ Or if you want multiple persister you can do this:
         CoalesceFramework.setSecondaryPersister(new CoalesceNeo4jPersister(), new CoalescePostgresPersister(), etc);
  
 The secondary persisters will get executed in parallel and not block the user's thread.
-
-1. Using the Framework
 
 Now you can retrieve and store coalesce entities to whatever backend the framework is configured for. Please refer to the javadocs for the framework and persisters for additional configuration options.
