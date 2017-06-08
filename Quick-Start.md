@@ -22,9 +22,9 @@ Obtain the Coalesce tar ball (or compile the source code) and either extract to 
 
 http://www.tech-recipes.com/rx/39279/create-a-new-maven-project-in-eclipse/
 
-## Add pom Reference
+## Add References
 
-You will need a reference to coalesce-core which contains the meta model. 
+You will need a reference within your pom.xml to coalesce-core which contains the meta model. 
 
         <artifact>
             <groupId>com.incadencecorp.coalesce</groupId>
