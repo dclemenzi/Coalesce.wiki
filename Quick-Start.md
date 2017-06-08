@@ -22,13 +22,17 @@ Obtain the Coalesce tar ball (or compile the source code) and either extract to 
 
 http://www.tech-recipes.com/rx/39279/create-a-new-maven-project-in-eclipse/
 
-## Add pom reference to coalesce-core and persister-derby
+## Add pom Reference
+
+You will need a reference to coalesce-core which contains the meta model. 
 
         <artifact>
             <groupId>com.incadencecorp.coalesce</groupId>
             <artifactId>coalesce-core</artifactId>
             <version>${coalesce.version}</</version>
         </artifact>   
+
+And a reference to the persister to the backend database you wish to connect to. For this example we will be using Derby.
 
         <artifact>
             <groupId>com.incadencecorp.coalesce.persistance</groupId>
@@ -38,19 +42,21 @@ http://www.tech-recipes.com/rx/39279/create-a-new-maven-project-in-eclipse/
 
 ## Initialize the Framework
 
-When writing code you can use the CoalesceFramework to abstract away the persistance layer. To do this you initialize the framework to the DB you desire. For unit testing and debugging you can use the Derby persister which is an in memory persister not requiring a backend DB. 
+Using the CoalesceFramework allows you to abstract away the persistance layer from your code (You could also write code to the ICoalescePersister interface). To set the backend database we set the authoritative persister to an appropriate implementation for the desired data store. 
 
         CoalesceFramework.setAuthoritativePersister(new CoalesceDerbyPersister());
 
-Or if you want Neo4j it would be: 
+Or for Neo4j it would be
 
         CoalesceFramework.setAuthoritativePersister(new CoalesceNeo4jPersister());
 
-Or if you want multiple persister you can do this: 
+Or if you want multiple persister you would also set the secondary persisters which will be executed in parallel outside (if async is enabled, otherwise it will still be parallel but it will block) of the user's thread.
 
         CoalesceFramework.setAuthoritativePersister(new CoalesceDerbyPersister());
         CoalesceFramework.setSecondaryPersister(new CoalesceNeo4jPersister(), new CoalescePostgresPersister(), etc);
- 
-The secondary persisters will get executed in parallel and not block the user's thread.
 
 Now you can retrieve and store coalesce entities to whatever backend the framework is configured for. Please refer to the javadocs for the framework and persisters for additional configuration options.
+
+## Performing Search
+
+Coming Soon (for now you can reference unit tests as examples)
