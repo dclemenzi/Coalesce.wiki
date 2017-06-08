@@ -1,7 +1,7 @@
 1. Install Eclipse or another IDE for Java
 
     https://spring.io/tools/sts
-1. Obtain the Coalesce binaries (2 Options)
+1. Obtain the Coalesce Binaries
   
     1. If you have access to the InCadence Nexus server update settings.xml within your .m2 as follows
 
