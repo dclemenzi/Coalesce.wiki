@@ -34,4 +34,21 @@ https://www.postgresql.org/docs/current/static/libpq-pgpass.html
 
 https://www.postgresql.org/docs/9.1/static/ssl-tcp.html
 
+## Uninstall
+
+Confirm Postgres is installed
+ 
+    rpm -qa | grep ppas
+
+Stop the service
+
+    systemctl stop ppas-9.5.service
+
+Uninstall
+
+    yum erase ppas*
+
+
+
+
 
