@@ -47,6 +47,8 @@ Stop the service
 Uninstall
 
     yum erase ppas*
+    rm -rf /var/lib/ppas/9.5
+
 
 
 
