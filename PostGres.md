@@ -49,7 +49,24 @@ Uninstall
     yum erase ppas*
     rm -rf /var/lib/ppas/9.5
 
+## Permissions
 
+Query permissions:
+
+    select table_name, grantee, privilege_type from information_schema.role_table_grants where table_schema='coalesce';
+    select routine_name, grantee, privilege_type from information_schema.role_routine_grants where routine_schema = 'coalesce';
+
+Set Default Permissions
+
+    REVOKE ALL ON SCHEMA :myschema FROM :myuser;
+    GRANT USAGE ON SCHEMA :myschema TO :myuser;
+    GRANT USAGE ON SCHEMA postgis TO :myuser;
+
+    ALTER DEFAULT PRIVILEGES IN SCHEMA :myschema REVOKE ALL ON FUNCTIONS FROM :myuser;
+    ALTER DEFAULT PRIVILEGES IN SCHEMA :myschema GRANT EXECUTE ON FUNCTIONS TO :myuser;
+    ALTER DEFAULT PRIVILEGES IN SCHEMA :myschema REVOKE ALL ON TABLES FROM :myuser;
+    ALTER DEFAULT PRIVILEGES IN SCHEMA :myschema GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO :myuser;
+    
 
 
 
