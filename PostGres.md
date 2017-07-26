@@ -21,6 +21,22 @@ Use the following artifact to connect a Coalesce application to a Postgres data 
 
 http://postgis.net/install/
 
+### SQL / Protect
+
+1. yum install ppas95-server-sqlprotect
+1. /bin/psql -U enterprisedb -d coalesce -f "/usr/ppas-9.5/share/contrib/sqlprotect.sql"
+1. /bin/psql -U enterprisedb -d coalesce -tAc "select sqlprotect.protect_role('<username>');"
+1. Enable SQL / Protect in postgresql.conf
+
+    edb_sql_protect.enabled = on
+    edb_sql_protect.level = learn
+
+https://www.enterprisedb.com/docs/en/9.5/asguide/EDB_Postgres_Advanced_Server_Guide.1.29.html
+
+### Add Search Path
+
+    SELECT set_config('search_path', current_setting('search_path') || ',<schema>', false) WHERE current_setting('search_path') !~ '(^|,)<schema>(,|$)';
+
 ## Removing Password Prompt
 
 The file .pgpass in a user's home directory or the file referenced by PGPASSFILE can contain passwords to be used if the connection requires a password (and no password has been specified otherwise). On Microsoft Windows the file is named %APPDATA%\postgresql\pgpass.conf (where %APPDATA% refers to the Application Data subdirectory in the user's profile).
@@ -49,14 +65,14 @@ Uninstall
     yum erase ppas*
     rm -rf /var/lib/ppas/9.5
 
-## Permissions
+## User's Privileges
 
-Query permissions:
+Query:
 
     select table_name, grantee, privilege_type from information_schema.role_table_grants where table_schema='coalesce';
     select routine_name, grantee, privilege_type from information_schema.role_routine_grants where routine_schema = 'coalesce';
 
-Set Default Permissions
+Set: 
 
     REVOKE ALL ON SCHEMA :myschema FROM :myuser;
     GRANT USAGE ON SCHEMA :myschema TO :myuser;
