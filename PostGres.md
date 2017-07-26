@@ -38,7 +38,8 @@ https://www.enterprisedb.com/docs/en/9.5/asguide/EDB_Postgres_Advanced_Server_Gu
     SELECT set_config(
         'search_path', 
         current_setting('search_path') || ',<schema>', 
-        false) WHERE current_setting('search_path') !~ '(^|,)<schema>(,|$)';
+        false) 
+    WHERE current_setting('search_path') !~ '(^|,)<schema>(,|$)';
 
 ## Removing Password Prompt
 
