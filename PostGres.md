@@ -37,9 +37,9 @@ https://www.enterprisedb.com/docs/en/9.5/asguide/EDB_Postgres_Advanced_Server_Gu
 
     SELECT set_config(
         'search_path', 
-        current_setting('search_path') || ',<schema>', 
+        current_setting('search_path') || ', <schema>', 
         false) 
-    WHERE current_setting('search_path') !~ '(^|,)<schema>(,|$)';
+    WHERE current_setting('search_path') !~ '(^|, ?)<schema>(,|$)';
 
 The above code will only modify the current sessions. To persist the change call: 
 
