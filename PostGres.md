@@ -41,6 +41,10 @@ https://www.enterprisedb.com/docs/en/9.5/asguide/EDB_Postgres_Advanced_Server_Gu
         false) 
     WHERE current_setting('search_path') !~ '(^|,)<schema>(,|$)';
 
+The above code will only modify the current sessions. To persist the change call: 
+
+  ALTER DATABASE <database> SET search_path FROM CURRENT;
+
 ## Removing Password Prompt
 
 The file .pgpass in a user's home directory or the file referenced by PGPASSFILE can contain passwords to be used if the connection requires a password (and no password has been specified otherwise). On Microsoft Windows the file is named %APPDATA%\postgresql\pgpass.conf (where %APPDATA% refers to the Application Data subdirectory in the user's profile).
