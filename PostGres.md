@@ -8,14 +8,19 @@ Use the following artifact to connect a Coalesce application to a Postgres data 
         <version>...</version>
     </artifact>
 
-## Installation
+## Community Installation
 
-1. yum install ppas94
-1. /sbin/service ppas-9.4 initdb
+1. yum install postgresql94-server, postgresql94-contrib, postgis2_94
+1. /usr/pgsql-9.4/bin/postgresql94-setup initdb
+
+## EDB Installation
+
+1. yum install ppas95-server
+1. /usr/lib/systemd/system/ppas-9.5.sh initdb
 
 ### Postgis Extension (Enabling Geo-spatial Queries) 
 
-1. yum install ppas94-postgis
+1. yum install ppas94-postgis # (or postgis2_94 for community version)
 1. psql -U enterprisedb coalesce
 1. CREATE EXTENSION postgis;
 
@@ -33,7 +38,7 @@ http://postgis.net/install/
 
 https://www.enterprisedb.com/docs/en/9.5/asguide/EDB_Postgres_Advanced_Server_Guide.1.29.html
 
-### Add Search Path
+## Add Search Path
 
     SELECT set_config(
         'search_path', 
@@ -45,7 +50,28 @@ The above code will only modify the current sessions. To persist the change call
 
   ALTER DATABASE <database> SET search_path FROM CURRENT;
 
+## Change PGDATA
+
+Create /etc/systemd/system/${service_name}.service.d/custom.conf and add the following: 
+
+    Environment=PGDATA=<%= @config_loc %>
+    PIDFile=<%= @config_loc %>/postmaster.pid
+
 ## Removing Password Prompt
+
+### Option 1
+
+Add the following line to pg_bha.conf
+
+    local       all     all                 peer map=coalesce-map
+
+And then map the root user or any user to a database account by modifying pg_ident.conf
+
+    # MAPNAME       SYSTEM-USERNAME         PG-USERNAME
+    omega-map  root    enterprisedb
+
+
+### Option 2
 
 The file .pgpass in a user's home directory or the file referenced by PGPASSFILE can contain passwords to be used if the connection requires a password (and no password has been specified otherwise). On Microsoft Windows the file is named %APPDATA%\postgresql\pgpass.conf (where %APPDATA% refers to the Application Data subdirectory in the user's profile).
 This file should contain lines of the following format:
