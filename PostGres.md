@@ -21,8 +21,9 @@ Use the following artifact to connect a Coalesce application to a Postgres data 
 ### Postgis Extension (Enabling Geo-spatial Queries) 
 
 1. yum install ppas94-postgis # (or postgis2_94 for community version)
-1. psql -U enterprisedb coalesce
-1. CREATE EXTENSION postgis;
+1. /bin/psql -U enterprisedb -d coalesce -tAc "CREATE EXTENSION postgis";
+1. /bin/psql -U enterprisedb -d coalesce -tAc "CREATE EXTENSION postgis_topology";
+1. Add postgis to the search path
 
 http://postgis.net/install/
 
