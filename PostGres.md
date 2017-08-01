@@ -69,7 +69,7 @@ Add the following line to pg_bha.conf
 And then map the root user or any user to a database account by modifying pg_ident.conf
 
     # MAPNAME       SYSTEM-USERNAME         PG-USERNAME
-    omega-map  root    enterprisedb
+    coalesce-map  root    enterprisedb
 
 
 ### Option 2
