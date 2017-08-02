@@ -39,6 +39,15 @@ http://postgis.net/install/
 
 https://www.enterprisedb.com/docs/en/9.5/asguide/EDB_Postgres_Advanced_Server_Guide.1.29.html
 
+### pgAgent
+
+1. yum install ppas95-pgagent
+1. /bin/psql -U enterprisedb -d coalesce -f "/usr/share/ppas95-pgagent-3.4.1/pgagent.sql"
+1. systemctl start ppas95-pgagent
+
+https://www.enterprisedb.com/docs/en/9.5/instguide/EDB_Postgres_Advanced_Server_Installation_Guide.1.51.html
+https://www.enterprisedb.com/docs/en/9.5/instguide/EDB_Postgres_Advanced_Server_Installation_Guide.1.31.html#
+
 ## Add Search Path
 
     SELECT set_config(
