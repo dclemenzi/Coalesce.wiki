@@ -14,6 +14,14 @@ Disable the firewall
 
 ## Cleanup Files
 
-This command will remove files older then 5 days.
+Command to show disk usage
+
+    df -h
+
+Command to show file usage
+
+    du --max-depth=1
+
+Command to remove files older then 5 days.
 
     find . -mtime +5 -exec rm {} \;
