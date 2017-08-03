@@ -11,3 +11,9 @@ Switching between Linux and Windows can be problematic with line endings. The fo
 Disable the firewall
 
     service iptables stop
+
+## Cleanup Files
+
+This command will remove files older then 5 days.
+
+    find . -mtime +5 -exec rm {} \;
