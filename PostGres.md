@@ -131,6 +131,10 @@ Set:
     SELECT EXISTS (SELECT 0 FROM pg_class WHERE relname = '<table name>');
     SELECT EXISTS (SELECT 0 FROM pg_event_trigger WHERE evtname = '<trigger name');
 
+These queries can be used within puppet using the unless property:
+
+    unless => "psql -U ${user} -d ${database} -tAc \"<Query>\" | grep -q 't'",
+
 
 
 
