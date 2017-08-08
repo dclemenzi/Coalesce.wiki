@@ -127,6 +127,11 @@ Set:
     ALTER DEFAULT PRIVILEGES IN SCHEMA :myschema REVOKE ALL ON TABLES FROM :myuser;
     ALTER DEFAULT PRIVILEGES IN SCHEMA :myschema GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO :myuser;
     
+## Exists Queries
+
+    SELECT EXISTS (SELECT 0 FROM information_schema.schemata WHERE schema_name = '<schema name>');
+    SELECT EXISTS (SELECT 0 FROM pg_class WHERE relname = '<table name>');
+    SELECT EXISTS (SELECT 0 FROM pg_event_trigger WHERE evtname = '<trigger name');
 
 
 
