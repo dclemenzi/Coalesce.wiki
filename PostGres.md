@@ -125,6 +125,8 @@ Set:
     ALTER DEFAULT PRIVILEGES IN SCHEMA :myschema GRANT EXECUTE ON FUNCTIONS TO :myuser;
     ALTER DEFAULT PRIVILEGES IN SCHEMA :myschema GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO :myuser;
     
+    REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA audit FROM PUBLIC;
+
 ## Exists Queries
 
     SELECT EXISTS (SELECT 0 FROM information_schema.schemata WHERE schema_name = '<schema name>');
