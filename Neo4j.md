@@ -9,7 +9,6 @@ Use the following artifact to connect a Coalesce application to a Neo4jdata stor
     </artifact>
 
 ## Useful Links
-
 ### Dark Side: Neo4j Worst Practices
 https://neo4j.com/blog/dark-side-neo4j-worst-practices/
 
