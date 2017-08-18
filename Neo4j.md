@@ -22,4 +22,5 @@ https://neo4j.com/docs/operations-manual/current/security/authentication-authori
 https://gist.github.com/maxdemarzi/79e778fa4aa4191c81b9
 
 ### Creating Transaction Handlers
+https://maxdemarzi.com/2015/03/25/triggers-in-neo4j/
 https://github.com/maxdemarzi/neo_listens
