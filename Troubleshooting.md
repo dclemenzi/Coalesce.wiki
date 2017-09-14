@@ -25,3 +25,7 @@ Command to show file usage
 Command to remove files older then 5 days.
 
     find . -mtime +5 -exec rm {} \;
+
+Piping commands
+
+   ps -ef | grep <String> | gawk '{print $2}' | xargs kill
