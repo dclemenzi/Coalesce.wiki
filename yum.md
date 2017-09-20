@@ -4,7 +4,10 @@ Place rpms under
     /var/www/html/rpm
 
 ## Create Repo
-    createrepo .
+    createrepo <dir>
+    chmod 755 <dir>
+    chmod 644 <dir>/*
+    
 
 ## Clear checksums
 
