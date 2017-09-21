@@ -29,3 +29,7 @@ Command to remove files older then 5 days.
 Piping commands
 
    ps -ef | grep <String> | gawk '{print $2}' | xargs kill
+
+## Add line if not found
+
+    awk -v s="<Value>" '/^<Search Value>/{f=1;$0=s}7;END{if(!f)print s}' <File>
