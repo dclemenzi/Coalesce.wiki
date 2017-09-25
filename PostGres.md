@@ -48,6 +48,15 @@ https://www.enterprisedb.com/docs/en/9.5/asguide/EDB_Postgres_Advanced_Server_Gu
 https://www.enterprisedb.com/docs/en/9.5/instguide/EDB_Postgres_Advanced_Server_Installation_Guide.1.51.html
 https://www.enterprisedb.com/docs/en/9.5/instguide/EDB_Postgres_Advanced_Server_Installation_Guide.1.31.html#
 
+### rsyslog
+
+1. vim postgresql.conf
+1. Modify log_destination = 'syslog'
+1. vim /etc/rsyslog.conf
+1. Add local0.* /var/log/ppas
+
+https://www.postgresql.org/docs/9.1/static/runtime-config-logging.html
+
 ## Add Search Path
 
     SELECT set_config(
