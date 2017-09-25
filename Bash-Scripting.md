@@ -27,5 +27,5 @@ function runcheck {
     done
 }
 
-runcheck <url> "${endpoints[@]}"
+runcheck "<url>" "${endpoints[@]}"
 </pre>
