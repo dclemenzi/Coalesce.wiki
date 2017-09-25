@@ -35,3 +35,8 @@ Piping commands
     awk -v s="<param>=<value>" '/^<param>/{f=1;$0=s}7;END{if(!f)print s}' <File>
 
 https://stackoverflow.com/questions/20267910/how-to-add-a-line-in-sed-if-not-match-is-found
+
+## Prevent SSH Timeout
+
+1. vim ~/.ssh/config
+1. add 'ServerAliveInterval 60'
