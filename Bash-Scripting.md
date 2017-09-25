@@ -10,6 +10,7 @@ OK=${GREEN}[OK]${NC}
 FAILED=${RED}[FAILED]${NC}
 
 endpoints=(value1 value2 ...)
+url=url
 
 function runcheck {
     content=$(curl -k $1)
@@ -27,5 +28,5 @@ function runcheck {
     done
 }
 
-runcheck "<url>" "${endpoints[@]}"
+runcheck ${url} "${endpoints[@]}"
 </pre>
