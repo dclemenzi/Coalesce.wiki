@@ -9,6 +9,8 @@
 
 ## IA Audit Directory Plugin
 
+    ./check_log_dir -p /db/edb_audit/ -q statement:.*((create|drop|alter).*(function|procedure|package|trigger|table)|(enable|disable).*trigger)
+
 <pre>
 
 ECHO="/bin/echo"
@@ -128,8 +130,6 @@ exit $exitstate
 </pre>
 
 ## IA Service Shutdown Plugin
-
-    ./check_log_dir -p /db/edb_audit/ -q statement:.*((create|drop|alter).*(function|procedure|package|trigger|table)|(enable|disable).*trigger)    
 
 <pre>
 #!/bin/sh
