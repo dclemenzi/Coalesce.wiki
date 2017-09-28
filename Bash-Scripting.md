@@ -1,3 +1,11 @@
+## Current Epoch 
+
+     date +%s -d"now"
+
+## Read File Content
+
+    last_epoch=$(<"${path}/last_epoch.nagios")
+
 ## Example (Using Curl to verify endpoints)
 
 <pre>
