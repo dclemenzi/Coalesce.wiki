@@ -57,6 +57,39 @@ https://www.enterprisedb.com/docs/en/9.5/instguide/EDB_Postgres_Advanced_Server_
 
 https://www.postgresql.org/docs/9.1/static/runtime-config-logging.html
 
+### Audit
+
+<pre>
+edb_audit = 'xml'           # none, csv or xml
+
+# These are only used if edb_audit is not none:
+#edb_audit_directory = 'edb_audit'  # Directory where log files are written
+                    # Can be absolute or relative to PGDATA
+
+edb_audit_filename = 'audit-%Y-%m-%d_%H%M%S%3N' # Audit file name pattern.
+                    # Can include strftime() escapes
+
+edb_audit_rotation_day =  'every'   # Automatic rotation of logfiles based
+                    # on day of week. none, every, sun,
+                    # mon, tue, wed, thu, fri, sat
+
+edb_audit_rotation_size =  75       # Automatic rotation of logfiles will
+                    # happen after this many megabytes (MB)
+                    # of log output.  0 to disable.
+
+edb_audit_rotation_seconds =  0     # Automatic log file rotation will
+                    # happen after this many seconds.
+
+#edb_audit_connect = 'failed'       # none, failed, all
+#edb_audit_disconnect = 'none'      # none, all
+edb_audit_statement =  'all'    # none, dml, ddl, select, error, rollback, all
+</pre>
+
+Nagios command to check for schema changes
+
+    ./check_log_ext -i -F /db/edb_audit/test.xml -O test.xml -q statement:.*((create|drop|alter).*(function|procedure|package|trigger)|(enable|disable).*trigger)
+
+
 ## Add Search Path
 
     SELECT set_config(
