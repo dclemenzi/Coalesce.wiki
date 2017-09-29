@@ -1,11 +1,19 @@
 # NRPE Client
 
+https://assets.nagios.com/downloads/nagioscore/docs/nrpe/NRPE.pdf
+
 ## Configuration 
 
-/etc/sysconfig/nrpe.cfg
+    /etc/sysconfig/nrpe.cfg
 
     command[check_tomcat]=/usr/local/nrpe/libexec/check_procs -C tomcat -c 1:1
     command[check_opt1]=/usr/local/nrpe/libexec/check_disk -w 20% -c 10% -p /opt1
+
+## Troubleshooting
+
+    netstat -at | egrep "nrpe|5666"
+
+    /usr/local/nagios/libexec/check_nrpe -H localhost
 
 ## IA Audit Directory Plugin
 
