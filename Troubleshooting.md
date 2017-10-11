@@ -12,6 +12,10 @@ Disable the firewall
 
     service iptables stop
 
+## Determine Port
+
+    lsof -Pan -p <PID> -i
+
 ## Cleanup Files
 
 Command to show disk usage
