@@ -16,6 +16,10 @@ Disable the firewall
 
     lsof -Pan -p <PID> -i
 
+## Determine PID
+
+   netstat -ano | grep <Port>
+
 ## Cleanup Files
 
 Command to show disk usage
