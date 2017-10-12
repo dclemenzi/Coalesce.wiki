@@ -18,7 +18,7 @@ Disable the firewall
 
 ## Determine PID
 
-   netstat -ano | grep <Port>
+    netstat -ano | grep <Port>
 
 ## Cleanup Files
 
