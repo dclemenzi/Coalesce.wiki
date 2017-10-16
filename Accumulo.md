@@ -12,3 +12,7 @@
 1. Enter password
 
 https://accumulo.apache.org/1.4/user_manual/Shell_Commands.html
+
+## Admin console
+
+port 5000095
