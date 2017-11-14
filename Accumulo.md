@@ -13,6 +13,10 @@
 
 https://accumulo.apache.org/1.4/user_manual/Shell_Commands.html
 
+## Drop Coalesce Tables
+
+    droptable -f -p Coalesce.*
+
 ## Admin console
 
 port 5000095
