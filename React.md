@@ -18,3 +18,13 @@ npm install react-toggle-button
 ## Common Comoponents
     
     npm link ../common-components
+
+## Referencing Elements
+
+    componentDidMount() {
+        console.log(that.graph.offsetWidth)
+    }
+
+    <div ref={graph => this.graph = graph} className="ui-widget-content">
+            ...
+    </div>
