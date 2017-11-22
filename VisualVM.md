@@ -1,0 +1,1 @@
+https://blog.idrsolutions.com/2013/05/setting-up-visualvm-in-under-5-minutes/
