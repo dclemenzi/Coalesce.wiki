@@ -48,3 +48,7 @@ https://stackoverflow.com/questions/20267910/how-to-add-a-line-in-sed-if-not-mat
 
 1. vim ~/.ssh/config
 1. add 'ServerAliveInterval 60'
+
+## Docker Log-in
+
+aws ecr get-login --no-include-email --region us-east-1
