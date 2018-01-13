@@ -8,8 +8,8 @@
 
 ## Build
 
-    docker build -t ddf-dist .
+    docker build -t coalesce .
 
 ## Run
 
-     winpty docker run -it -p 8993:8993 -p 8181:8181 ddf-dist
+     winpty docker run -it -p 8993:8993 -p 8181:8181 coalesce
