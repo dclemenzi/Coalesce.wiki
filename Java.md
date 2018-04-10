@@ -1,0 +1,15 @@
+# Remote Debugging
+
+    java -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5006 -jar <jar name>
+
+Create a Remote run configuration:
+
+1. Run -> Edit Configurations...
+1. Click the "+" in the upper left
+1. Select the "Remote" option in the left-most pane
+1. Choose a name (I named mine "remote-debugging")
+1. Click "OK" to save:
+
+Start your application as you would normally, then in IntelliJ select the new configuration and hit 'Debug'.
+
+https://stackoverflow.com/questions/21114066/attach-intellij-idea-debugger-to-a-running-java-process
