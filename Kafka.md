@@ -1,10 +1,13 @@
 ./kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group Spider
+
 ./kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group spider-drone
 
 ./kafka-consumer-groups.sh --bootstrap-server localhost:9092 --topic spider.results --group Spider
+
 ./kafka-consumer-groups.sh --bootstrap-server localhost:9092 --list
 
 ./kafka-topics.sh --zookeeper zookeeper:2181 --list
+
 ./kafka-topics.sh --zookeeper zookeeper:2181 --delete --topic spider.*
 
 
@@ -13,4 +16,5 @@
 ./kafka-run-class.sh kafka.tools.ConsumerOffsetChecker --group Spider --zookeeper zookeeper:2181 --topic spider.*
 
 kafka-topics.sh --alter --zookeeper zookeeper:2181 --topic spider.session --partitions 20
+
 kafka-topics.sh --zookeeper zookeeper:2181 --delete --topic spider.session
