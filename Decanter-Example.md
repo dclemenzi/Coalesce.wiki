@@ -19,3 +19,7 @@
 1. Start Karaf
 
 http://roboconf.net/en/user-guide-snapshot/tutorial-monitoring-roboconf-with-apache-decanter.html
+
+## Elastic Search Health
+
+    curl -XGET 'http://localhost:9200/_cluster/health'
