@@ -1,0 +1,1 @@
+mvn deploy:deploy-file -DgroupId=mil.nga.giat  -DartifactId=gt-elasticsearch   -Dversion=2.13.0   -Dpackaging=jar   -Dfile=elasticgeo-2.13.0.jar   -DrepositoryId=nexus-public   -Durl=http://incadencenexus.incadencecorp.com:8081/nexus/content/repositories/thirdparty/
