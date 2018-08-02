@@ -2,6 +2,11 @@
 
     java -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=5006 -jar <jar name>
 
+or you can use 
+
+    export JAVA_OPTS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5006"
+    java $JAVA_OPTS -jar <jar name>
+
 Create a Remote run configuration:
 
 1. Run -> Edit Configurations...
