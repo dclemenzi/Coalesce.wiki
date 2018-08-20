@@ -11,6 +11,12 @@
 1. docker pull kibana:5.4.0
 1. docker run --name rbcf-kibana --link rbcf-elasticsearch:elasticsearch -p 5601:5601 -d kibana:5.4.0
 
+## Installing
+
+1. feature:repo-add mvn:org.apache.karaf.decanter/apache-karaf-decanter/1.3.0/xml/features
+1. feature:install decanter-appender-elasticsearch-rest
+1. feature:install decanter-collector-log
+
 ## Starting
 
 1. docker container ls -a 
