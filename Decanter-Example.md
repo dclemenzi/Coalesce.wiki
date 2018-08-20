@@ -23,3 +23,23 @@ http://roboconf.net/en/user-guide-snapshot/tutorial-monitoring-roboconf-with-apa
 ## Elastic Search Health
 
     curl -XGET 'http://localhost:9200/_cluster/health'
+
+## Parsing Strings
+
+    def field = doc['renderedMessage'].value;
+    if (field != null) {
+      def matcher = /(?<=NLP=)[^,]*/.matcher(field);
+      if (matcher.find()) 
+      {  
+        if (matcher.groupCount() >= 1)
+        {
+          return matcher.group(matcher.groupCount());
+        }
+        else
+        {
+          return matcher.group();
+        }
+      }
+      return "No match";
+    }
+    return "No field";
