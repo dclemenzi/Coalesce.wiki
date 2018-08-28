@@ -52,3 +52,7 @@ https://stackoverflow.com/questions/20267910/how-to-add-a-line-in-sed-if-not-mat
 ## Docker Log-in
 
 aws ecr get-login --no-include-email --region us-east-1
+
+## Connections
+
+    netstat -ant | grep 9200 | grep EST | wc -l
