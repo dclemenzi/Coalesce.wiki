@@ -28,3 +28,7 @@ npm install react-toggle-button
     <div ref={graph => this.graph = graph} className="ui-widget-content">
             ...
     </div>
+
+## NPM Caching
+
+    npm config set cache ~/.npm --global 
