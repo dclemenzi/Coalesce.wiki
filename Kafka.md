@@ -1,10 +1,10 @@
-./kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group Spider
+./kafka-consumer-groups.sh --bootstrap-server broker:9092 --describe --group Spider
 
-./kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group spider-drone
+./kafka-consumer-groups.sh --bootstrap-server broker:9092 --describe --group spider-drone
 
-./kafka-consumer-groups.sh --bootstrap-server localhost:9092 --topic spider.results --group Spider
+./kafka-consumer-groups.sh --bootstrap-server broker:9092 --topic spider.results --group Spider
 
-./kafka-consumer-groups.sh --bootstrap-server localhost:9092 --list
+./kafka-consumer-groups.sh --bootstrap-server broker:9092 --list
 
 ./kafka-topics.sh --zookeeper zookeeper:2181 --list
 
