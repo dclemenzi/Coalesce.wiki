@@ -18,3 +18,5 @@
 kafka-topics.sh --alter --zookeeper zookeeper:2181 --topic spider.session --partitions 20
 
 kafka-topics.sh --zookeeper zookeeper:2181 --delete --topic spider.session
+
+ ./kafka-consumer-groups.sh --bootstrap-server broker:9092 --describe --group NGRAMS | sed -e "s#/# #" | sort -k 8 -k 7
