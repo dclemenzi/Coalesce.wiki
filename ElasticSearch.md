@@ -19,3 +19,8 @@
     }
 }' | grep -P -o '[0-9a-f]{8}\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\b[0-9a-f]{12}'  >> keys
 </pre>
+
+<pre>
+ curl -k --cert "/etc/pki/java/temp.pem" -s -iX GET 'https://oedevnode06.dev.oedl.tradoc.army.mil:9201/_cat/indices/coalesce*/?pretty'	
+</pre>
+
