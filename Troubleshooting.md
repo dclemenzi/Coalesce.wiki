@@ -44,6 +44,10 @@ Piping commands
 
 https://stackoverflow.com/questions/20267910/how-to-add-a-line-in-sed-if-not-match-is-found
 
+## Replace Parameter Value
+     find . -name "*" -type f | xargs sed -i -e 's/^\(rsssite.lastdate=\).*/\12000-01-01T00\:00\:00.000Z/'
+## Delete Line
+    find . -name "*" -type f | xargs sed -i -e '/rsssite.lastdate/d'
 ## Prevent SSH Timeout
 
 1. vim ~/.ssh/config
