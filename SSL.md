@@ -39,3 +39,7 @@ To export the certificate and private key from the keystore run the following co
 ## PKCS12 => PEM
 
     openssl pkcs12 -in keystore.p12  -nodes -nocerts -out mydomain.key
+
+## p7b => PEM
+
+    openssl pkcs7 -print_certs -in Certificates_PKCS7_v5.4_DoD.pem.p7b -out certificate.pem
