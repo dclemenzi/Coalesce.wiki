@@ -13,3 +13,7 @@
 ## Run
 
      winpty docker run -it -p 8993:8993 -p 8181:8181 coalesce
+
+## Add Curl
+
+    apk add --update curl
