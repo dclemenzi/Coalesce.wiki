@@ -60,3 +60,7 @@ aws ecr get-login --no-include-email --region us-east-1
 ## Connections
 
     netstat -ant | grep 9200 | grep EST | wc -l
+
+## Citadel Restriction Log
+
+   find /var/log/nginx/ -type f -name error.log | xargs grep "Citadel denies access:" | grep -v oedevnode02.dev.oedl.tradoc.army.mil | uniq
