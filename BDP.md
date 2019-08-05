@@ -13,3 +13,8 @@
 
 # Audit Access Denied
     find /var/log/nginx/ -type f -name error.log | xargs grep "Citadel denies access:" | grep -v oedevnode02.dev.oedl.tradoc.army.mil | uniq
+
+# Access Log
+     find /var/log/nginx/ -type f -name access.log | xargs grep -v oedevnode | sed -E "s/.*CN=(.+?),OU=.*with request \"(.+?)HTTP.*/\\1: \\2/g" | sort | uniq
+     find /var/log/nginx/ -type f -name access.log | xargs grep -v oedevnode | sed -E "s/\[(.+?)\].*CN=(.+?),OU=.*with request \"(.+?)HTTP.*/\\1 \\2: \\3/g" | sort | uniq
+    
