@@ -15,8 +15,11 @@
     find /var/log/nginx/ -type f -name error.log | xargs grep "Citadel denies access:" | grep -v oedevnode02.dev.oedl.tradoc.army.mil | uniq
 
 # Access Log
-## Unique Access
-     find /var/log/nginx/ -type f -name access.log | xargs grep -v oedevnode | sed -E "s/.*CN=(.+?),OU=.*with request \"(.+?)HTTP.*/\\1: \\2/g" | sort | uniq
-## Audit
-     find /var/log/nginx/ -type f -name access.log | xargs grep -v oedevnode | sed -E "s/\[(.+?)\].*CN=(.+?),OU=.*with request \"(.+?)HTTP.*/\\1 \\2: \\3/g" 
-    
+## Who
+    find /var/log/nginx/ -type f -name "access.*" | xargs zgrep -v oedevnode | grep CN | sed -E "s/.*CN=(.+?),OU=.*/\\1/g" | sort | uniq
+azdemo
+
+## What
+    find /var/log/nginx/ -type f -name "access.*" | xargs zgrep -v oedevnode | grep CN | sed -E "s/.*CN=(.+?),OU=.*with request \"(.+?)HTTP.*/\\1: \\2/g" | sort | uniq
+## When
+    find /var/log/nginx/ -type f -name access.log | xargs zgrep -v oedevnode | grep CN | sed -E "s/\[(.+?)\].*CN=(.+?),OU=.*with request \"(.+?)HTTP.*/\\1 \\2: \\3/g"    
