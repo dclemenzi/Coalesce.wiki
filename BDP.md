@@ -12,7 +12,7 @@
 * /var/bdp/bin/deploy.py
 
 # Audit Access Denied
-    find /var/log/nginx/ -type f -name error.log | xargs grep "Citadel denies access:" | grep -v oedevnode02.dev.oedl.tradoc.army.mil | uniq
+    find /var/log/nginx/ -type f -name error.log | xargs grep "Citadel denies access:" | uniq
 
 # Access Log
 ## Who
