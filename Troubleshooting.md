@@ -63,3 +63,7 @@ aws ecr get-login --no-include-email --region us-east-1
 
 ## Citadel Restriction Log
     find /var/log/nginx/ -type f -name error.log | xargs grep "Citadel denies access:" | grep -v oedevnode02.dev.oedl.tradoc.army.mil | uniq
+
+# Prune Directories from Find
+
+    find . -type d -name "node_modules" -prune -o -type d -name "target" -prune -o -type d -name "build" -prune -o -type d -name "lib" -prune -o  -type d -name ".settings" -prune -o 
