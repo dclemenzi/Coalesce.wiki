@@ -18,3 +18,10 @@
 
     apk add --update curl
     apk add rpm
+
+## Test Bed
+
+     winpty docker run -it --name testbed -v /c/Users/Derek\ Clemenzi/Documents/oe-bdp/rpm/rpm-karaf/target:/opt/rpm centos
+    adduser oe_admin
+    groupadd bdp_users
+    
