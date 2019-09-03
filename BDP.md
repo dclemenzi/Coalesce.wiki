@@ -26,3 +26,6 @@ azdemo
 
 # Ingest Errors
     find /opt/ingestor/logs -type f -name ingest.log | xargs grep '(FAILED) Processing:' | sed -E "s/.*Processing: (.+) Reason: (.+)/\\1 \\2/g" | sort | uniq
+
+    find /opt/ingestor/logs -type f -name ingest.log | xargs grep '(FAILED) Processing:' | sed -E "s/.*Processing: .*\/\/(.+)\/.* Reason: (.+)/\\1 \\2/g" | sort | uniq
+
