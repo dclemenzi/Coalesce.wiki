@@ -25,4 +25,4 @@ azdemo
     find /var/log/nginx/ -type f -name access.log | xargs zgrep -v oedevnode | grep CN | sed -E "s/\[(.+?)\].*CN=(.+?),OU=.*with request \"(.+?)HTTP.*/\\1 \\2: \\3/g"    
 
 # Ingest Errors
-    find /opt/ingestor/logs -type f -name ingest.log | xargs grep '(FAILED) Processing:' | sed -E "s/.*Processing: (.+?)\?.*Reason:(.+?)$/\\1 \\2/g" | sort | uniq
+    find /opt/ingestor/logs -type f -name ingest.log | xargs grep '(FAILED) Processing:' | sed -E "s/.*Processing: (.+) Reason: (.+)/\\1 \\2/g" | sort | uniq
