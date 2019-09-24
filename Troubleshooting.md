@@ -67,3 +67,8 @@ aws ecr get-login --no-include-email --region us-east-1
 # Prune Directories from Find
 
     find . -type d -name "node_modules" -prune -o -type d -name "target" -prune -o -type d -name "build" -prune -o -type d -name "lib" -prune -o  -type d -name ".settings" -prune -o 
+
+# User Accounts
+### List 
+    cat /etc/shadow
+    cat /etc/passwd | grep -v nologin
