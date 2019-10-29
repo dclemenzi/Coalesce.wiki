@@ -73,5 +73,8 @@ aws ecr get-login --no-include-email --region us-east-1
     cat /etc/shadow
     cat /etc/passwd | grep -v nologin
 
+### Sudo Log
+    sudo journalctl --since "2019-10-24" _COMM=sudo | grep -v pam_
+
 # Comparing Artifacts
     sdiff --width 160 <(unzip -l -v impulse.war | cut -c 1-9,59-,49-57 | sort -k3) <(unzip -l -v irems-app-3.10.1.war | cut -c 1-9,59-,49-57 | sort -k3)
