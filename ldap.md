@@ -1,3 +1,4 @@
+<pre>
 date=2018-08-01
 current=`date +"%Y-%m-01"`
 echo "$date to $current"
@@ -11,4 +12,4 @@ while [ "$date" != $current ]; do
   count=`ldapsearch -H ldapi:// -LLL -Q -Y EXTERNAL -b "ou=DCGS-A,dc=us,dc=army,dc=mil" "(&(uid=*)(pwdChangedTime<=${end}000000Z)(pwdChangedTime>=${start}000000Z))" dn | wc -l`
   echo "${start} ${count}"
 done
-~
+</pre>
