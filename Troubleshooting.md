@@ -78,3 +78,9 @@ aws ecr get-login --no-include-email --region us-east-1
 
 # Comparing Artifacts
     sdiff --width 160 <(unzip -l -v impulse.war | cut -c 1-9,59-,49-57 | sort -k3) <(unzip -l -v irems-app-3.10.1.war | cut -c 1-9,59-,49-57 | sort -k3)
+
+#Citadel
+
+## Users
+
+     find /var/log/nginx/ -type f -name "access.*" | xargs zgrep -v oedevnode | grep CN | sed -E "s/.*CN=(.+?),OU=.*/\\1/g" | sort | uniq
