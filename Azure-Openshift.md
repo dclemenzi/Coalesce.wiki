@@ -12,11 +12,31 @@
 
 Copy the output of the service principal creation. 
 
+## Deploy Resources
+
     curl https://raw.githubusercontent.com/microsoft/openshift-origin/release-3.9/azuredeploy.parameters.json > parameters.json
 
 Edit parameters. Deploy cluster
     
     az group deployment create -g oebdp --name oebdp-cluster --template-uri https://raw.githubusercontent.com/microsoft/openshift-origin/release-3.9/azuredeploy.json --parameters ./parameters.json
 
+Reset ssh keys for each VM
 
-    
+## Install Openshift
+
+    ssh azureuser@<IP>
+    sudo yum -y install centos-release-openshift-origin
+    sudo yum -y install openshift-ansible docker
+
+## Start Docker
+
+    sudo sed -i -e "s#^OPTIONS='--selinux-enabled'#OPTIONS='--selinux-enabled --insecure-registry 172.30.0.0/16'#" /etc/sysconfig/docker
+    sudo systemctl enable docker-cleanup
+    sudo systemctl enable docker
+    sudo systemctl start docker
+
+## Run Playbooks
+
+    cd /usr/share/ansible/openshift-ansible/playbooks
+    ansible-playbook prerequisites.yml
+    ansible-playbook deploy-cluster.yml
