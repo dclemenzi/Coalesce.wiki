@@ -27,11 +27,16 @@ Deploy cluster
 
 Reset ssh keys for each VM
 
+## Install Openshift Yum Repo
+
+    wget -O /etc/yum.repos.d/CentOS-ANSIBLE.repo https://raw.githubusercontent.com/dclemenzi/Coalesce/master/etc/yum.repos.d/CentOS-ANSIBLE.repo
+    wget -O /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-ConfigManagement https://raw.githubusercontent.com/dclemenzi/Coalesce/master/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-ConfigManagement
+
 ## Install Openshift
 
     ssh azureuser@<IP>
     sudo yum -y install centos-release-openshift-origin
-    sudo yum -y install openshift-ansible docker
+    sudo yum -y install openshift-ansible-3.9.0-0.53.0.git.1.af49d87.el7 docker
 
 ## Start Docker
 
@@ -42,6 +47,8 @@ Reset ssh keys for each VM
 
 ## Run Playbooks
 
+    sudo wget -O /etc/ansible/hosts https://raw.githubusercontent.com/linuxacademy/content-openshift-origin-azure/master/Inventory.txt
+    sudo chmod -R 777 /usr/share/ansible/openshift-ansible/playbooks/
     cd /usr/share/ansible/openshift-ansible/playbooks
     ansible-playbook prerequisites.yml
-    ansible-playbook deploy-cluster.yml
+    ansible-playbook deploy_cluster.yml
