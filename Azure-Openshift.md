@@ -16,7 +16,12 @@ Copy the output of the service principal creation.
 
     curl https://raw.githubusercontent.com/microsoft/openshift-origin/release-3.9/azuredeploy.parameters.json > parameters.json
 
-Edit parameters. Deploy cluster
+Edit parameters. 
+
+### List Available VM Sizes    
+    az vm list-sizes --location eastus | less
+
+Deploy cluster
     
     az group deployment create -g oebdp --name oebdp-cluster --template-uri https://raw.githubusercontent.com/microsoft/openshift-origin/release-3.9/azuredeploy.json --parameters ./parameters.json
 
