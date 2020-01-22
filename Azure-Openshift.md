@@ -25,18 +25,22 @@ Deploy cluster
     
     az group deployment create -g oebdp --name oebdp-cluster --template-uri https://raw.githubusercontent.com/microsoft/openshift-origin/release-3.9/azuredeploy.json --parameters ./parameters.json
 
+
+    az group deployment create -g oebdp --name oebdp-cluster --template-uri https://raw.githubusercontent.com/dclemenzi/Coalesce/master/deploy.json
+
 Reset ssh keys for each VM
 
 ## Install Openshift Yum Repo
 
-    wget -O /etc/yum.repos.d/CentOS-ANSIBLE.repo https://raw.githubusercontent.com/dclemenzi/Coalesce/master/etc/yum.repos.d/CentOS-ANSIBLE.repo
-    wget -O /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-ConfigManagement https://raw.githubusercontent.com/dclemenzi/Coalesce/master/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-ConfigManagement
+    ssh azureuser@<Bastion VM IP>
+    sudo wget -O /etc/yum.repos.d/CentOS-ANSIBLE.repo https://raw.githubusercontent.com/dclemenzi/Coalesce/master/etc/yum.repos.d/CentOS-ANSIBLE.repo
+    sudo wget -O /etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-ConfigManagement https://raw.githubusercontent.com/dclemenzi/Coalesce/master/etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-ConfigManagement
 
 ## Install Openshift
 
-    ssh azureuser@<IP>
+    ssh azureuser@<Bastion VM IP>
     sudo yum -y install centos-release-openshift-origin
-    sudo yum -y install openshift-ansible-3.9.0-0.53.0.git.1.af49d87.el7 docker
+    sudo yum -y install openshift-ansible docker
 
 ## Start Docker
 
@@ -45,9 +49,11 @@ Reset ssh keys for each VM
     sudo systemctl enable docker
     sudo systemctl start docker
 
+## Deploy RSA Keys
+
 ## Run Playbooks
 
-    sudo wget -O /etc/ansible/hosts https://raw.githubusercontent.com/linuxacademy/content-openshift-origin-azure/master/Inventory.txt
+    sudo wget -O /etc/ansible/hosts https://raw.githubusercontent.com/dclemenzi/Coalesce/master/Inventory.txt
     sudo chmod -R 777 /usr/share/ansible/openshift-ansible/playbooks/
     cd /usr/share/ansible/openshift-ansible/playbooks
     ansible-playbook prerequisites.yml
