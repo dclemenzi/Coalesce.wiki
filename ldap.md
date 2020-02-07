@@ -1,4 +1,8 @@
 <pre>
+    /home/dclemenzi-admin\@nrtio.com/ldapmetrics.sh
+</pre>
+
+<pre>
 date=2018-08-01
 current=`date +"%Y-%m-01"`
 echo "$date to $current"
