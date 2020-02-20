@@ -1,1 +1,3 @@
     select tcn, agenies, recieved from (select tcn, COUNT(agency) as agency_count, GROUP_CONCAT(agency, ' ')as agenies, GROUP_CONCAT(time_received, ' ') as recieved from response_file where time_received > '2020-02-19' group by tcn) as hits where hits.agency_count = 1;
+
+    select tcn, GROUP_CONCAT(agency, ' ')as agenies, GROUP_CONCAT(time_received, ' ') as recieved from response_file where time_received > '2020-02-19' and (tcn like "DDNRTC232%" or tcn like "DDNRTC234%") group by tcn;
