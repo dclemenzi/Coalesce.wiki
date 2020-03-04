@@ -84,3 +84,7 @@ aws ecr get-login --no-include-email --region us-east-1
 ## Users
 
      find /var/log/nginx/ -type f -name "access.*" | xargs zgrep -v oedevnode | grep CN | sed -E "s/.*CN=(.+?),OU=.*/\\1/g" | sort | uniq
+
+### Permissions
+
+    find / -perm /go=wx
