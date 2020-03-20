@@ -88,3 +88,9 @@ aws ecr get-login --no-include-email --region us-east-1
 ### Permissions
 
     find / -perm /go=wx
+
+## Extract and Process UUIDs
+
+    grep -E -o '[0-9a-fA-F]{8}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{12}' json > keys
+    while read p; do touch "sync/${p}"; done < keys
+    
