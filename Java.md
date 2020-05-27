@@ -18,3 +18,9 @@ Create a Remote run configuration:
 Start your application as you would normally, then in IntelliJ select the new configuration and hit 'Debug'.
 
 https://stackoverflow.com/questions/21114066/attach-intellij-idea-debugger-to-a-running-java-process
+
+#JConsole
+
+Port forwarding
+
+    ssh -L 9010:localhost:9010 -L 9011:localhost:9011 <username>@<ip>
