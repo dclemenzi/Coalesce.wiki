@@ -10,3 +10,11 @@ from
 where
     referenced_table_name is not null;
 </pre>
+
+## List Settings
+
+    SHOW VARIABLES;
+
+## Change Max Connections
+
+   set global max_connections = 200;
