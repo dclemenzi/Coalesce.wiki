@@ -19,7 +19,7 @@ Start your application as you would normally, then in IntelliJ select the new co
 
 https://stackoverflow.com/questions/21114066/attach-intellij-idea-debugger-to-a-running-java-process
 
-#JConsole
+# JConsole
 
 Port forwarding
 
