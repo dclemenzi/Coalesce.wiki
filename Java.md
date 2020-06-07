@@ -24,3 +24,5 @@ https://stackoverflow.com/questions/21114066/attach-intellij-idea-debugger-to-a-
 Port forwarding
 
     ssh -L 9010:localhost:9010 -L 9011:localhost:9011 <username>@<ip>
+
+    jconsole localhost:9010
