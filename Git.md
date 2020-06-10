@@ -27,4 +27,8 @@ https://git-scm.com/docs/git-format-patch
 
     git log -- <filename>
     git checkout <hash of commit that delete the file>~1 -- <filename>
+
+## Summary of Delete Files
+
+    git log --diff-filter=D --summary
     
