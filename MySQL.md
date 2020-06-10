@@ -14,7 +14,12 @@ where
 ## List Settings
 
     SHOW VARIABLES;
+    SHOW SESSION VARIABLES LIKE "%timeout%";
 
 ## Change Max Connections
 
    set global max_connections = 200;
+
+## Show Connections
+
+   show processlist;
