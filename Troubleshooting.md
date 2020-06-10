@@ -93,4 +93,10 @@ aws ecr get-login --no-include-email --region us-east-1
 
     grep -E -o '[0-9a-fA-F]{8}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{12}' json > keys
     while read p; do touch "sync/${p}"; done < keys
+
+## User's Account Info
+
+    chage -l demouser
+
+https://www.cloudibee.com/change-password-expiry-in-linux/
     
