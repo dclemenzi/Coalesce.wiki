@@ -22,3 +22,9 @@ https://git-scm.com/docs/git-format-patch
       git push inc HEAD:refs/heads/master
       cd ..
     done < repos
+
+## Recover Deleted File
+
+    git log -- <filename>
+    git checkout <hash of commit that delete the file>~1 -- <filename>
+    
