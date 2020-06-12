@@ -43,3 +43,7 @@ To export the certificate and private key from the keystore run the following co
 ## p7b => PEM
 
     openssl pkcs7 -print_certs -in Certificates_PKCS7_v5.4_DoD.pem.p7b -out certificate.pem
+
+## Download CA
+
+    openssl s_client -showcerts -servername $HOST -connect $HOST:443 </dev/null 2>/dev/null|openssl x509 -outform PEM > $HOST.pem
