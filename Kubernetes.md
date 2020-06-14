@@ -15,3 +15,7 @@ oc get pods --v=10
 
 # View NodePort on host 
 sudo ss -ntlp | grep <node-port>
+
+# Get Yaml
+
+    kubectl get pv pvc-6313e7ce-639e-4599-a5b4-c8f2ce2d277b -o yaml
