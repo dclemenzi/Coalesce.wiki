@@ -19,3 +19,7 @@ sudo ss -ntlp | grep <node-port>
 # Get Yaml
 
     kubectl get pv pvc-6313e7ce-639e-4599-a5b4-c8f2ce2d277b -o yaml
+
+# List all Containers
+    
+    kubectl get pods -A -o jsonpath="{..image}" |tr -s '[[:space:]]' '\n' |sort |uniq -c
