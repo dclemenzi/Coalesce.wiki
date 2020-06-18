@@ -22,4 +22,5 @@
 
 <pre>
 curl -k --cert ./simp/x509/private/dspcnode06.dspc.incadencecorp.com.pem -iX GET 'https://dspcnode06:9201'
+curl -k --cert /etc/pki/tls.key -iX GET 'https://dspcnode06:9201'
 </pre>
