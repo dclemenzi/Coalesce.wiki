@@ -21,9 +21,5 @@
 </pre>
 
 <pre>
- curl -k --cert "/etc/pki/java/temp.pem" -s -iX GET 'https://oedevnode06.dev.oedl.tradoc.army.mil:9201/_cat/indices/coalesce*/?pretty'	
-</pre>
-
-<pre>
-curl -k --cert "/etc/pki/host/public.pem" -s -iX GET 'https://dspcnode06:9201'
+curl -k --cert ./simp/x509/private/dspcnode06.dspc.incadencecorp.com.pem -iX GET 'https://dspcnode06:9201'
 </pre>
