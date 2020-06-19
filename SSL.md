@@ -47,3 +47,12 @@ To export the certificate and private key from the keystore run the following co
 ## Download CA
 
     openssl s_client -showcerts -servername $HOST -connect $HOST:443 </dev/null 2>/dev/null|openssl x509 -outform PEM > $HOST.pem
+
+## Add Site to Truststore
+
+<pre>
+read -p "Hostname: " HOST
+
+openssl s_client -showcerts -servername $HOST -connect $HOST:443 </dev/null 2>/dev/null|openssl x509 -outform PEM > $HOST.pem
+
+</pre>
