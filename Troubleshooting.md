@@ -99,4 +99,8 @@ aws ecr get-login --no-include-email --region us-east-1
     chage -l demouser
 
 https://www.cloudibee.com/change-password-expiry-in-linux/
+
+## List Number of Threads
+
+    while /bin/true;do ls /proc/9039/task | wc -l; sleep 5; done
     
