@@ -1,3 +1,6 @@
+# View Nodes / Pods
+kubectl get pod -o=custom-columns=NAME:.metadata.name,STATUS:.status.phase,NODE:.spec.nodeName --all-namespaces
+
 # View iptables NAT table 
 sudo iptables -t nat -vxnL 
 
