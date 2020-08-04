@@ -1,3 +1,8 @@
+# Scheduling
+    kubectl cordon my-node                                                # Mark my-node as unschedulable
+    kubectl drain my-node                                                 # Drain my-node in preparation for maintenance
+    kubectl uncordon my-node  
+
 # View Nodes / Pods
 kubectl get pod -o=custom-columns=NAME:.metadata.name,STATUS:.status.phase,NODE:.spec.nodeName --all-namespaces
 
