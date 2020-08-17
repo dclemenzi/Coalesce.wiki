@@ -1,3 +1,7 @@
+# Context 
+    kubectl config set-context --current --namespace=rook-ceph
+    kubectl config current-context
+
 # Scheduling
     kubectl cordon my-node                                                # Mark my-node as unschedulable
     kubectl drain my-node                                                 # Drain my-node in preparation for maintenance
