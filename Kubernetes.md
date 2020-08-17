@@ -1,3 +1,5 @@
+https://kubernetes.io/docs/reference/kubectl/cheatsheet/
+
 # Context 
     kubectl config set-context --current --namespace=rook-ceph
     kubectl config current-context
