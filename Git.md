@@ -36,11 +36,13 @@ https://git-scm.com/docs/git-format-patch
 1. `ssh-keygen -t rsa -C <email address> -f ~/.ssh/github`
 1. Enter password and repeat password
 1. `cat github.pub`
-1. Add ssh key to GitHub and copy the content from above
+1. https://github.com/settings/keys
+1. Click “New SSH key” and copy the content from step 3
 1. `vim ~/.ssh/config`
-1. Add github host as shown below.
+1. Add github.com host as shown below.
 1. `eval 'ssh-agent -s'`
 1. `ssh-add ~/.ssh/github`
+1. Enter password
 
 #### Host Configuration
     Host github.com
