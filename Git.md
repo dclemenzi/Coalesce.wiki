@@ -31,4 +31,20 @@ https://git-scm.com/docs/git-format-patch
 ## Summary of Delete Files
 
     git log --diff-filter=D --summary
+
+## Add SSH keys
+
+   1. ssh-keygen -t rsa -C <email address> -f ~/.ssh/github
+   1. Enter password and repeat password
+   1. cat github.pub
+   1. Add ssh key to GitHub and copy the content from above
+   1. vim ~/.ssh/config
+   1. Add 
+`
+Host github.com
+User <username>
+IdentityFile ~/.ssh/github
+`
+   1. eval `ssh-agent -s`
+   1. ssh-add ~/.ssh/github
     
