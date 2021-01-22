@@ -17,3 +17,9 @@ while [ "$date" != $current ]; do
   echo "${start} ${count}"
 done
 </pre>
+
+## Troubleshoot Connection
+
+<pre>
+ldapwhoami -H ldap://albp-bcw1.nrtio.com -x -ZZ -d -1
+</pre>
