@@ -1,3 +1,7 @@
+# Pulling CA Chain
+
+    openssl s_client -showcerts -verify 5 -connect <hostname>:<port> < /dev/null
+
 # Generating Certificates
 
 Shell scripts using openssl are located within the Coalesce repo under the scripts/jks directory. The first step is to create a certificate authority (CA) that will be used to sign our client and server certificates. Run the following answering the prompts. 
