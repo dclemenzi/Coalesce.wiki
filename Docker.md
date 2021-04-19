@@ -35,21 +35,21 @@ First, shut down your docker desktop by right click on the Docker Desktop icon a
 
 Then, open your command prompt:
 
-wsl --list -v
+    wsl --list -v
 You should be able to see, make sure the STATE for both is Stopped.
 
-  NAME                   STATE           VERSION
-* docker-desktop         Stopped         2
-  docker-desktop-data    Stopped         2
+      NAME                   STATE           VERSION
+    * docker-desktop         Stopped         2
+      docker-desktop-data    Stopped         2
 Export docker-desktop-data into a file
 
-wsl --export docker-desktop-data "D:\Docker\wsl\data\docker-desktop-data.tar"
+    wsl --export docker-desktop-data "D:\Docker\wsl\data\docker-desktop-data.tar"
 Unregister docker-desktop-data from wsl, note that after this, your ext4.vhdx file would automatically be removed (so back it up first if you have important existing image/container):
 
-wsl --unregister docker-desktop-data
+    wsl --unregister docker-desktop-data
 Import the docker-desktop-data back to wsl, but now the ext4.vhdx would reside in different drive/directory:
 
-wsl --import docker-desktop-data "D:\Docker\wsl\data" "D:\Docker\wsl\data\docker-desktop-data.tar" --version 2
+    wsl --import docker-desktop-data "D:\Docker\wsl\data" "D:\Docker\wsl\data\docker-desktop-data.tar" --version 2
 Start the Docker Desktop again and it should work
 
 You may delete the D:\Docker\wsl\data\docker-desktop-data.tar file (NOT the ext4.vhdx file) if everything looks good for you after verifying
