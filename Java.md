@@ -26,3 +26,9 @@ Port forwarding
     ssh -L 9010:localhost:9010 -L 9011:localhost:9011 <username>@<ip>
 
     jconsole localhost:9010
+
+# JMAP
+
+    java-1.8.0-openjdk-devel-1.8.0.292.b10-1.el7_9.x86_64
+
+    sudo -u tomcat /bin/jmap -dump:live,format=b,file=/home/carolina/mw-dump <PID>
