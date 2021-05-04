@@ -1,0 +1,1 @@
+cat /var/McAfee/ens/log/tp/mfetpdactivity.log
