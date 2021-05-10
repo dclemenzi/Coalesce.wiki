@@ -5,7 +5,7 @@
 1. Open Powershell
 1. test-netconnection -computername <hostname> -port <port_number>
 
-1. nc -zv <hostname> <port>
+    nc -zv <hostname> <port>
 
 ## LFLF / CRLF
 
