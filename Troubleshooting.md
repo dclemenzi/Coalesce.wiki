@@ -1,5 +1,10 @@
 # Troubleshooting
 
+## Test Connection
+
+1. Open Powershell
+1. test-netconnection -computername <hostname> -port <port_number>
+
 ## LFLF / CRLF
 
 Switching between Linux and Windows can be problematic with line endings. The following useful command will recursively convert all files to use CRLF (Windows). You can also go reverse using dos2unix.
