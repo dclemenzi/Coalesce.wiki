@@ -121,3 +121,7 @@ For disk usage:
 The sar command gives you all sorts of useful system activity. For example, for general CPU usage:
 
     sar -u 2 10
+
+## Thread Count
+
+    top -H -p (process id)
