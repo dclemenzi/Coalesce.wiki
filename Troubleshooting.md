@@ -111,4 +111,13 @@ https://www.cloudibee.com/change-password-expiry-in-linux/
 ## List Number of Threads
 
     while /bin/true;do ls /proc/9039/task | wc -l; sleep 5; done
+
+## System Performance 
+
+For disk usage:
+
+    sar -d 2 110
     
+The sar command gives you all sorts of useful system activity. For example, for general CPU usage:
+
+    sar -u 2 10
