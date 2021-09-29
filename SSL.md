@@ -60,3 +60,11 @@ read -p "Hostname: " HOST
 openssl s_client -showcerts -servername $HOST -connect $HOST:443 </dev/null 2>/dev/null|openssl x509 -outform PEM > $HOST.pem
 
 </pre>
+
+## View Server's Certificate
+
+<pre>
+
+echo | openssl s_client -servername google.com -connect google.com:443 |  sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p'
+
+</pre>
