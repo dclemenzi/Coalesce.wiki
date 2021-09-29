@@ -74,3 +74,9 @@ echo | openssl s_client -servername google.com -connect google.com:443 |  sed -n
 <pre>
 openssl s_client -connect $HOST:443 -tls1 -key dclemenzi3.key -cert dclemenzi3.crt -CAfile ca.crt -state -debug | less
 </pre>
+
+## Verify Client Auth
+
+<pre>
+openssl x509 -in /path/to/client/cert -noout -purpose | grep 'SSL client :'
+</pre>
