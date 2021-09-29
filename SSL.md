@@ -80,3 +80,15 @@ openssl s_client -connect $HOST:443 -tls1 -key dclemenzi3.key -cert dclemenzi3.c
 <pre>
 openssl x509 -in /path/to/client/cert -noout -purpose | grep 'SSL client :'
 </pre>
+
+<pre>
+/*-
+ * CA checks common to all purposes
+ * return codes:
+ * 0 not a CA
+ * 1 is a CA
+ * 2 basicConstraints absent so "maybe" a CA
+ * 3 basicConstraints absent but self signed V1.
+ * 4 basicConstraints absent but keyUsage present and keyCertSign asserted.
+ */
+</pre>
