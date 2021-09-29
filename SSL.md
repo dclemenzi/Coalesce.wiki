@@ -68,3 +68,9 @@ openssl s_client -showcerts -servername $HOST -connect $HOST:443 </dev/null 2>/d
 echo | openssl s_client -servername google.com -connect google.com:443 |  sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p'
 
 </pre>
+
+## Client Cert Debugging
+
+<pre>
+openssl s_client -connect $HOST:443 -tls1 -key dclemenzi3.key -cert dclemenzi3.crt -CAfile ca.crt -state -debug | less
+</pre>
