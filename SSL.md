@@ -92,3 +92,11 @@ openssl x509 -in /path/to/client/cert -noout -purpose | grep 'SSL client :'
  * 4 basicConstraints absent but keyUsage present and keyCertSign asserted.
  */
 </pre>
+
+## Verify Public Keys
+
+<pre>
+openssl pkey -in my.key -pubout -outform pem | sha256sum
+openssl req  -in my.csr -pubkey -noout -outform pem | sha256sum
+openssl x509 -in my.crt -pubkey -noout -outform pem | sha256sum
+</pre>
