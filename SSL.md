@@ -100,3 +100,9 @@ openssl pkey -in my.key -pubout -outform pem | sha256sum
 openssl req  -in my.csr -pubkey -noout -outform pem | sha256sum
 openssl x509 -in my.crt -pubkey -noout -outform pem | sha256sum
 </pre>
+
+## Export DoS CA
+
+<pre>
+openssl pkcs7 -inform DER -in CertsIssuedToDoSPIVCA2.p7c -text -print_certs -out DoSCA.pem
+</pre>
