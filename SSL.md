@@ -104,5 +104,11 @@ openssl x509 -in my.crt -pubkey -noout -outform pem | sha256sum
 ## Export DoS CA
 
 <pre>
-openssl pkcs7 -inform DER -in CertsIssuedToDoSPIVCA2.p7c -text -print_certs -out DoSCA.pem
+openssl pkcs7 -inform DER -in <name>.p7c -text -print_certs -out <name>.pem
+</pre>
+
+## Create CSR
+
+<pre>
+openssl req -new -key <name>.key -out <name>.csr
 </pre>
