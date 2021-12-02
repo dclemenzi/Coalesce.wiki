@@ -110,5 +110,5 @@ openssl pkcs7 -inform DER -in <name>.p7c -text -print_certs -out <name>.pem
 ## Create CSR
 
 <pre>
-openssl req -new -key <name>.key -out <name>.csr
+openssl req -new -key my.key -out my.csr
 </pre>
