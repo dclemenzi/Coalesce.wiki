@@ -22,4 +22,4 @@ Export a Volume
 
 1. Recombine
 
-    `cat xa* > nrtio-export.vmdk
+    `cat xa* > nrtio-export.vmdk`
