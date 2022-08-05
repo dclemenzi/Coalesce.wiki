@@ -11,6 +11,7 @@ https://git-scm.com/docs/git-format-patch
 ## Delete Merged Branches
 
     git branch -r --merged origin/master | grep -v "master" | sed -e 's#/# #' | xargs -n 2 git push -d
+    git branch -r --merged origin/main | grep -v "main" | sed -e 's/origin\//refs\/heads\//g' | xargs git push -d origin
 
 ## Copy Repos
 
