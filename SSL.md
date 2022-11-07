@@ -112,3 +112,9 @@ openssl pkcs7 -inform DER -in <name>.p7c -text -print_certs -out <name>.pem
 <pre>
 openssl req -new -key my.key -out my.csr
 </pre>
+
+## View CSR
+
+<pre>
+openssl req -in my.csr -noout -text
+</pre>
