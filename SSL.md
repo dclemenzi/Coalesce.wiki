@@ -113,6 +113,12 @@ openssl pkcs7 -inform DER -in <name>.p7c -text -print_certs -out <name>.pem
 openssl req -new -key my.key -out my.csr
 </pre>
 
+## View CRT
+
+<pre>
+ sudo openssl x509 -noout -text -in my.crt
+</pre>
+
 ## View CSR
 
 <pre>
