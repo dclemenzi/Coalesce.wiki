@@ -24,6 +24,12 @@ https://git-scm.com/docs/git-format-patch
       cd ..
     done < repos
 
+## Fork Repo
+
+    git remote add <remote> <url>
+    git branch -r --merged origin/main | grep -v "main" | sed -e 's#/# refs/heads/#' | xargs -n 2 git push -d 
+    git push <remote> --tags "refs/remotes/origin/*:refs/heads/*"
+
 ## Recover Deleted File
 
     git log -- <filename>
