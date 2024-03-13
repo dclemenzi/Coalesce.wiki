@@ -1,3 +1,4 @@
+# Export / Import
 On the Xator Laptop I was able to use the internet to get all of the dependencies downloaded on a WSL Ubuntu 20.04 distribution. After that I ran the following command to export it to a tar file:
 
 wsl --export <DistroName> <FileName.tar>
@@ -20,3 +21,9 @@ default=username
  
 Exit out of the distribution and terminate it from powershell:
 wsl --terminate <DistroName>
+
+# Enable Web Access
+Go into your WSL and you edit /etc/resolv.conf. You change the nameserver to be your default gateway which you can obtain using ipconfig in CMD. 
+ 
+nameserver <Default Gateway>
+ 
