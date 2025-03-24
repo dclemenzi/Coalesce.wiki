@@ -48,7 +48,7 @@ https://git-scm.com/docs/git-format-patch
 1. Click “New SSH key” and copy the content from step 3
 1. `vim ~/.ssh/config`
 1. Add github.com host as shown below.
-1. `eval 'ssh-agent -s'`
+1. `eval "$(ssh-agent -s)"'`
 1. `ssh-add ~/.ssh/github`
 1. Enter password
 
