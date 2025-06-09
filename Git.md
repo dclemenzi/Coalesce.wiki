@@ -56,4 +56,16 @@ https://git-scm.com/docs/git-format-patch
     Host github.com
     User <username>
     IdentityFile ~/.ssh/github
+
+## Setup a systemd to execute script with sudo
+
+1. Update systemd service with 
+
+`   ExecStartPre=/usr/bin/sudo /opt/msct/create-vn.sh`
+
+1. Update sudoers in `sudo visudo` by adding NOPASSWD like so: 
+   
+`   ec2-user                ALL=(ALL)       NOPASSWD: /opt/msct/create-vn.sh`
+
+
     
